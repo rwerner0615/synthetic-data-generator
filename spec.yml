@@ -1,0 +1,56 @@
+dataset_name: initiatives
+rows: 200
+seed: 42
+
+columns:
+  initiative_id:
+    type: id
+    prefix: I-
+    width: 3
+
+  workstream:
+    type: categorical
+    values: [Security, Observability, FinOps, DevOps, Reliability, Migration]
+    weights: [0.15, 0.15, 0.10, 0.15, 0.20, 0.25]
+
+  status:
+    type: categorical
+    values: [On Track, At Risk, Blocked]
+    weights: [0.65, 0.25, 0.10]
+
+  target_date:
+    type: date
+    start: "2026-02-01"
+    end: "2026-06-30"
+
+  effort_points:
+    type: integer
+    min: 1
+    max: 13
+    distribution: weighted
+    weights:
+      "1": 0.10
+      "2": 0.12
+      "3": 0.18
+      "5": 0.22
+      "8": 0.22
+      "13": 0.16
+
+  risk_severity:
+    type: categorical
+    values: [Low, Medium, High]
+    weights: [0.55, 0.30, 0.15]
+
+rules:
+  - if:
+      status: Blocked
+    then:
+      risk_severity: High
+
+  - if:
+      status: At Risk
+    then:
+      risk_severity:
+        type: categorical
+        values: [Medium, High]
+        weights: [0.65, 0.35]
